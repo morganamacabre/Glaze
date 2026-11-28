@@ -15,7 +15,7 @@ if not os.path.isdir(projects_root_path):
     
 def download_all_resources(signal):
     get_file(**dict(zip(('root_dir', 'origin', 'md5_hash', 'file_num', 'extract', 'signal'),(os.path.join(projects_root_path), 'https://archive.org/download/glaze-files/files/base.zip', '0404aa8a44342abb4de336aafa4878e6', '1 / 9', True, signal))))
-    # get_file(**dict(zip(('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'),(os.path.join(projects_root_path, 'base', 'base', 'unet'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/unet/diffusion_pytorch_model.bin', 'f54896820e5730b03996ce8399c3123e', '2 / 9', signal))))
+    get_file(**dict(zip(('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'),(os.path.join(projects_root_path, 'base', 'base', 'unet'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/unet/diffusion_pytorch_model.bin', 'f54896820e5730b03996ce8399c3123e', '2 / 9', signal))))
     # get_file(os.path.join(projects_root_path, 'base', 'base', 'text_encoder'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/text_encoder/pytorch_model.bin', '167df82281473d0f2a320aea8fab9059', '3 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
     # get_file(os.path.join(projects_root_path, 'base', 'base', 'vae'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/vae/diffusion_pytorch_model.bin', 'a90d1567d06336ea076afe50455c0712', '4 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
     # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/bpe_simple_vocab_16e6.txt.gz', '933b7abbbbde62c36f02f0e6ccde464f', '5 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))

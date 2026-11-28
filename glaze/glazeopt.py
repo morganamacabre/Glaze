@@ -8,7 +8,7 @@ import glob
 from glaze.utils import load_img, img2tensor, tensor2img, CLIP, check_clip_threshold
 import torchvision
 from torchvision import transforms
-from diffusers.models.vae import DiagonalGaussianDistribution
+from diffusers.models.autoencoders.vae import DiagonalGaussianDistribution
 import os
 import pickle
 from diffusers import StableDiffusionImg2ImgPipeline, AutoencoderKL
