@@ -14,18 +14,18 @@ if not os.path.isdir(projects_root_path):
     os.mkdir(projects_root_path)
     
 def download_all_resources(signal):
-    get_file(os.path.join(projects_root_path), 'https://archive.org/download/glaze-files/files/base.zip', '0404aa8a44342abb4de336aafa4878e6', '1 / 9', True, signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'extract', 'signal'))
-    get_file(os.path.join(projects_root_path, 'base', 'base', 'unet'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/unet/diffusion_pytorch_model.bin', 'f54896820e5730b03996ce8399c3123e', '2 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(os.path.join(projects_root_path, 'base', 'base', 'text_encoder'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/text_encoder/pytorch_model.bin', '167df82281473d0f2a320aea8fab9059', '3 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(os.path.join(projects_root_path, 'base', 'base', 'vae'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/vae/diffusion_pytorch_model.bin', 'a90d1567d06336ea076afe50455c0712', '4 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/bpe_simple_vocab_16e6.txt.gz', '933b7abbbbde62c36f02f0e6ccde464f', '5 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/preview_mask.p', '120c5eb7a6e6928405e58e5fe34886d5', '6 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/glaze-qc.p', '0f3a00b66b463a908e442e2ba43ce464', '7 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/glaze.p', '869bd38b0079b4ede3f5fe4f0e19ae22', '8 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
-    get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/clip_model.p', '41c6e336016333b6210b9840d1283d9f', '9 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    get_file(**dict(zip(('root_dir', 'origin', 'md5_hash', 'file_num', 'extract', 'signal'),(os.path.join(projects_root_path), 'https://archive.org/download/glaze-files/files/base.zip', '0404aa8a44342abb4de336aafa4878e6', '1 / 9', True, signal))))
+    # get_file(**dict(zip(('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'),(os.path.join(projects_root_path, 'base', 'base', 'unet'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/unet/diffusion_pytorch_model.bin', 'f54896820e5730b03996ce8399c3123e', '2 / 9', signal))))
+    # get_file(os.path.join(projects_root_path, 'base', 'base', 'text_encoder'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/text_encoder/pytorch_model.bin', '167df82281473d0f2a320aea8fab9059', '3 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(os.path.join(projects_root_path, 'base', 'base', 'vae'), 'http://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/vae/diffusion_pytorch_model.bin', 'a90d1567d06336ea076afe50455c0712', '4 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/bpe_simple_vocab_16e6.txt.gz', '933b7abbbbde62c36f02f0e6ccde464f', '5 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/preview_mask.p', '120c5eb7a6e6928405e58e5fe34886d5', '6 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/glaze-qc.p', '0f3a00b66b463a908e442e2ba43ce464', '7 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/glaze.p', '869bd38b0079b4ede3f5fe4f0e19ae22', '8 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
+    # get_file(projects_root_path, 'https://archive.org/download/glaze-files/files/clip_model.p', '41c6e336016333b6210b9840d1283d9f', '9 / 9', signal, **('root_dir', 'origin', 'md5_hash', 'file_num', 'signal'))
 
 
-def get_file(origin, root_dir, md5_hash, file_hash, hash_algorithm, extract, archive_format, file_num, signal = (None, None, 'auto', False, 'auto', None, None)):
+def get_file(origin, root_dir, md5_hash, extract,  file_num, file_hash=None, hash_algorithm='auto', signal = (None, None, 'auto', False, 'auto', None, None)):
     class ProgressTracker():
         progbar = None
 

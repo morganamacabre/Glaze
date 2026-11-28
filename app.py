@@ -6,6 +6,7 @@ from PyQt5 import QtCore, QtWidgets
 from PyQt5.QtCore import QThread, pyqtSignal
 from PyQt5.QtWidgets import QFileDialog
 from glaze.downloader import download_all_resources
+from glaze.glazing import Glaze
 from PyQt5.QtWidgets import *
 from PyQt5 import QtCore, QtGui, uic
 from PyQt5.QtGui import *
@@ -62,7 +63,7 @@ class Worker(QThread):
 
     
     def run(self):
-        my_glaze = glaze.Glaze(0, '1', None, mode=None, opt_mode=None, output_dir=None)
+        my_glaze = Glaze(0, '1', None, mode=None, opt_mode=None, output_dir=None)
         my_glaze.print(self.msg)
         intensity = self.msg['intensity']
         rq = self.msg['rq']
