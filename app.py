@@ -5,7 +5,7 @@ import math
 from PyQt5 import QtCore, QtWidgets
 from PyQt5.QtCore import QThread, pyqtSignal
 from PyQt5.QtWidgets import QFileDialog
-import glaze
+from glaze.downloader import download_all_resources
 from PyQt5.QtWidgets import *
 from PyQt5 import QtCore, QtGui, uic
 from PyQt5.QtGui import *
@@ -45,6 +45,7 @@ def check_memory():
 
 def check_glaze_update():
     print('Check update')
+    return None #Temp skip function since uchicago is down
     rep = requests.get('http://glaze.cs.uchicago.edu/software/glaze_version.json')
     up_to_date_version = int(rep.text.strip('\n').split('_')[-1])
     if int(VERSION) < up_to_date_version:
@@ -95,7 +96,7 @@ class Downloader(QThread):
         
     def run(self):
         try:
-            glaze.download_all_resources(self.signal)
+            download_all_resources(self.signal)
             self.signal.emit('done')
         except Exception as e:
             try:
@@ -279,8 +280,8 @@ class GlazeAPP(object):
         self.pushButton.clicked.connect(self.pushButton_handler)
         self.clearButton.clicked.connect(self.clearButton_handler)
         self.outputButton.clicked.connect(self.outputButton_handler)
-        None((lambda : self.protect_images()))
-        None((lambda : self.protect_images(True, **('preview',))))
+        ((lambda : self.protect_images())) #Removed None()
+        ((lambda : self.protect_images(True, **('preview',)))) #Removed None()
 
     
     def pushButton_handler(self):
