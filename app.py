@@ -281,8 +281,8 @@ class GlazeAPP(object):
         self.pushButton.clicked.connect(self.pushButton_handler)
         self.clearButton.clicked.connect(self.clearButton_handler)
         self.outputButton.clicked.connect(self.outputButton_handler)
-        ((lambda : self.protect_images())) #Removed None()
-        ((lambda : self.protect_images(True, **('preview',)))) #Removed None()
+        self.cloakButton.clicked.connect((lambda : self.protect_images())) #Removed None()
+        self.previewButton.clicked.connect((lambda : self.protect_images(**{'preview':True}))) #Removed None()
 
     
     def pushButton_handler(self):
@@ -375,11 +375,11 @@ class GlazeAPP(object):
                 self.labelMsg.setText('Please select a output folder. ')
                 return None
             self.reminder = None()
-            cur_intensity = self.sl_intensity.value()
-            cur_rq = self.rq_intensity.value()
-            if preview:
-                cur_rq = -1
-                cur_output_dir = self.output_dir
+        cur_intensity = self.sl_intensity.value()
+        cur_rq = self.rq_intensity.value()
+        if preview:
+            cur_rq = -1
+            cur_output_dir = self.output_dir
         self.img_paths = list(set(self.img_paths))
         msg = {
             'img_paths': self.img_paths,
